@@ -1,0 +1,8 @@
+---
+import { spaces } from '../data/spaces.js';
+---
+<footer><div class="in">
+<div class="fb"><p class="brand">Orvestra Interiors</p><p>Home interiors for Noida, Greater Noida and Delhi NCR.</p><a class="b light" href="/#end" data-enquire>Plan a consultation</a></div>
+<nav aria-label="Spaces"><h2>Spaces</h2><ul class="two">{spaces.map(s => <li><a href={`/spaces/${s.slug}/`}>{s.name}</a></li>)}</ul></nav>
+<nav aria-label="More"><h2>Explore</h2><ul><li><a href="/#tour">3D walkthrough</a></li><li><a href="/#process">How it works</a></li><li><a href="/#packages">Packages</a></li><li><a href="/#end">Contact</a></li><li><a class="call" hidden>Call us</a></li></ul></nav>
+</div></footer>

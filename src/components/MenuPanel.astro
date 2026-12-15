@@ -1,0 +1,10 @@
+---
+import Pic from './Pic.astro';
+import { spaces } from '../data/spaces.js';
+---
+<dialog id="menu" aria-label="Menu">
+<div class="mh"><b class="brand">Orvestra</b><button type="button" class="x" data-close aria-label="Close menu">✕</button></div>
+<h2>Spaces</h2>
+<ul class="ms">{spaces.map(s => <li><a href={`/spaces/${s.slug}/`}><Pic k={`${s.slug}-${s.looks[0]}`} alt="" sizes="72px" /><span>{s.name}<small>{s.menu}</small></span></a></li>)}</ul>
+<nav aria-label="Sections"><a href="/#tour">Walkthrough</a><a href="/#projects">Project</a><a href="/#process">How it works</a><a href="/#packages">Packages</a><a href="/#end">Contact</a></nav>
+</dialog>

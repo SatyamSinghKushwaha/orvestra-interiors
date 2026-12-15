@@ -1,2 +1,8 @@
-<!-- Header: name on the left, one button on the right -->
-<header><a href="#home"><b>Orvestra Interiors</b></a><a class="b" href="#contact">Enquire now</a></header>
+---
+// Top bar. Links show on wide screens, the Menu button on phones and tablets.
+const links = [['Walkthrough','tour'],['Spaces','ideas'],['Project','projects'],['How it works','process'],['Packages','packages']];
+---
+<header><a class="brand" href="/">Orvestra <span>Interiors</span></a>
+<nav aria-label="Main">{links.map(([t, id]) => <a href={'/#' + id}>{t}</a>)}</nav>
+<a class="b" href="/#end" data-enquire>Enquire<span> now</span></a>
+<button type="button" class="mb" data-menu aria-haspopup="dialog"><i aria-hidden="true"></i>Menu</button></header>

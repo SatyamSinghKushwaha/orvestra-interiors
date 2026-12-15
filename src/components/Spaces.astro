@@ -1,2 +1,8 @@
-<!-- Spaces section -->
-<section id="ideas"><h2>Choose a space</h2><div class="cg"><a class="card" href="#living"><img data-v="0" alt="Design view"><span>Living room</span></a><a class="card" href="#tv-unit"><img data-v="1" alt="Design view"><span>TV unit</span></a><a class="card" href="#kitchen"><img data-v="2" alt="Design view"><span>Kitchen</span></a><a class="card" href="#wardrobe"><img data-v="3" alt="Design view"><span>Wardrobe</span></a><a class="card" href="#dining"><img data-v="4" alt="Design view"><span>Dining</span></a><a class="card" href="#whole-home"><img data-v="5" alt="Design view"><span>Whole home</span></a></div></section>
+---
+// Space cards. The first and sixth cards are shown large.
+import Pic from './Pic.astro';
+import { spaces } from '../data/spaces.js';
+const order = ['living','tv-unit','wardrobe','dining','study','kitchen','bedroom','pooja','bathroom','whole-home'].map(k => spaces.find(s => s.slug === k));
+---
+<section id="ideas" class="in"><div class="head"><h2>Choose a space</h2><p>Each one has six looks, close-up views, layouts and the measurements worth knowing before you plan.</p></div>
+<div class="mosaic">{order.map((s, i) => <a class="tile" href={`/spaces/${s.slug}/`}><Pic k={`${s.slug}-${s.looks[0]}`} alt="" sizes={i % 5 ? '(max-width:800px) 50vw, 300px' : '(max-width:800px) 100vw, 600px'} /><span><b>{s.name}</b><small>{s.menu}</small></span></a>)}</div></section>

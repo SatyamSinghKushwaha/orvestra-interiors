@@ -1,7 +1,17 @@
-<!-- Tour section -->
-<div id="tour"><div class="stop"><div><h1>Calm, considered homes</h1><p>Scroll to walk through. Interiors for Noida, Greater Noida and Delhi NCR.</p></div></div>
-<div class="stop"><div><h2>Living rooms</h2><p>Soft seating, natural textures and gentle light.</p></div></div>
-<div class="stop"><div><h2>TV units</h2><p>Feature walls that hold your screen and storage neatly.</p></div></div>
-<div class="stop"><div><h2>Modular kitchens</h2><p>Planned around how you cook and store.</p></div></div>
-<div class="stop"><div><h2>Wardrobes</h2><p>Fitted storage sized to your room.</p></div></div>
-<div class="stop"><div><h2>Complete home makeovers</h2><p>Designed as one home.</p></div></div></div>
+---
+// 3D walkthrough. Captions come from src/data/walk.js. Movement is in public/js/walk.js.
+import { walk } from '../data/walk.js';
+const n = walk.length;
+---
+<section id="tour" aria-label="Walk through a home" style={`--n:${n}`}>
+{walk.map((w, i) => <i class="mark" id={'walk-' + i} style={`--i:${i}`}></i>)}
+<div class="stage">
+<div class="frames" aria-hidden="true">{walk.map((w, i) => <picture class:list={{ on: i === 0 }}>{i === 0
+  ? <><source media="(orientation:portrait)" srcset="/images/walk/0-tall.webp"><img src="/images/walk/0-wide.webp" alt=""></>
+  : <><source media="(orientation:portrait)" data-src={`/images/walk/${i}-tall.webp`}><img data-src={`/images/walk/${i}-wide.webp`} alt=""></>}</picture>)}</div>
+<canvas id="c" aria-hidden="true"></canvas>
+<div class="caps">{walk.map((w, i) => { const H = i ? 'h2' : 'h1'; return <div class:list={['cap', { on: i === 0 }]}><H>{w.title}</H><p>{w.text}</p>
+{w.space ? <a class="go" href={`/spaces/${w.space}/`}>See looks and layouts</a> : <a class="go" href="#ideas">Skip to all spaces</a>}</div>; })}</div>
+<nav class="rail" aria-label="Rooms in the walkthrough">{walk.map((w, i) => <a href={'#walk-' + i} aria-current={i === 0 ? 'step' : undefined}>{w.short}</a>)}</nav>
+<p class="hint" aria-hidden="true">Drag to look around</p>
+</div></section>

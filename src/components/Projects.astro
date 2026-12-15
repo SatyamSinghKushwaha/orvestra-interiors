@@ -1,2 +1,9 @@
-<!-- SAMPLE project: replace with a real one before launch -->
-<section id="projects"><h2>A project, start to finish</h2><p><b>Sample project:</b> 3 BHK apartment, Noida. Illustrative details.</p><div class="g"><div><h3>The brief</h3>A family of four wanted more storage and a calm living area for guests.</div><div><h3>The challenge</h3>A narrow kitchen, limited daylight and a move-in date ten weeks away.</div><div><h3>Our solution</h3>A parallel kitchen, full-height storage, pale finishes and layered lighting.</div></div><h3 style="margin-top:40px">Timeline</h3><div class="g"><div><b>Weeks 1–2</b><br>Site visit, measurements and design</div><div><b>Week 3</b><br>Materials and final approval</div><div><b>Weeks 4–8</b><br>Factory production</div><div><b>Weeks 9–10</b><br>Installation and handover</div></div></section>
+---
+// SAMPLE project: replace with a real one before launch
+import Pic from './Pic.astro';
+const weeks = [['Weeks 1–2','Site visit, measurements and design',2],['Week 3','Materials and final approval',1],['Weeks 4–8','Factory production',5],['Weeks 9–10','Installation and handover',2]];
+---
+<section id="projects" class="in"><div class="story"><Pic k="whole-home-sand" alt="Living area opening through to the kitchen and dining room" sizes="(max-width:800px) 100vw, 560px" />
+<div><h2>A project, start to finish</h2><p class="note"><b>Sample project.</b> 3 BHK apartment, Noida. Illustrative details.</p>
+<dl><dt>The brief</dt><dd>A family of four wanted more storage and a calm living area for guests.</dd><dt>The challenge</dt><dd>A narrow kitchen, limited daylight and a move-in date ten weeks away.</dd><dt>Our solution</dt><dd>A parallel kitchen, full-height storage, pale finishes and layered lighting.</dd></dl></div></div>
+<ol class="weeks" aria-label="Timeline">{weeks.map(([w, t, n]) => <li style={`--w:${n}`}><b>{w}</b>{t}</li>)}</ol></section>
