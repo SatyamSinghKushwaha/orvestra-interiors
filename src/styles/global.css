@@ -175,7 +175,7 @@ footer li a{display:inline-block;padding:6px 0;text-decoration:none;font-size:15
 .pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:var(--gap)}.pn a{position:relative;border-radius:12px;overflow:hidden;color:#fff;text-decoration:none}.pn img{width:100%;aspect-ratio:16/8;object-fit:cover}
 .pn span{position:absolute;inset:auto 0 0;padding:60px 22px 18px;background:linear-gradient(#0000,#14120ccc)}.pn small{color:#f1ece0}.pn b{font-size:clamp(20px,2.6vw,30px)}.pn a:last-child{text-align:right}
 @media(max-width:900px){
-  .viewer{grid-template-columns:1fr;gap:18px}.shot{margin-inline:calc(-1*var(--gut));border-radius:0}
+  .viewer{grid-template-columns:minmax(0,1fr);gap:18px}.shot{margin-inline:calc(-1*var(--gut));border-radius:0}
   .picker>div{display:flex;overflow-x:auto;margin-inline:calc(-1*var(--gut));padding:5px var(--gut);scrollbar-width:none}.picker>div::-webkit-scrollbar{display:none}.picker label{flex:0 0 104px}
   .know,.planbox{grid-template-columns:1fr}.planbox{margin-inline:calc(-1*var(--gut));border-radius:0;padding-inline:var(--gut)}
   .pn img{aspect-ratio:1}.pn span{padding:48px 14px 14px}
