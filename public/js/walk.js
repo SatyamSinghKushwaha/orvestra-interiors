@@ -27,6 +27,7 @@ links.forEach((a, i) => a.addEventListener('click', e => { e.preventDefault(); m
 addEventListener('scroll', update, { passive: true });
 new ResizeObserver(() => { measure(); update(); }).observe(tour);
 measure(); caps.forEach((c, k) => c.inert = k !== 0); update();
+new IntersectionObserver(([entry]) => rail.classList.toggle('in-tour', entry.isIntersecting)).observe(stage);
 
 // ---------- 3D ----------
 let wake = () => {};
